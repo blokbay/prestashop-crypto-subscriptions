@@ -1,6 +1,6 @@
 {
     "name": "blokbay/prestashop-crypto-subscriptions",
-    "description": "Blokbay Crypto Subscriptions for PrestaShop: weekly, monthly or yearly plans paid in USDT, USDC, ETH, BTC or SOL straight to the merchant wallet. Every renewal is a payment link sent by email. 1% per payment.",
+    "description": "Crypto subscriptions for PrestaShop by Blokbay, a decentralized crypto payment gateway: weekly, monthly or yearly plans paid in USDT, USDC, ETH, BTC or SOL straight to your own wallet.",
     "type": "prestashop-module",
     "license": "MIT",
     "keywords": [
@@ -13,7 +13,8 @@
         "usdt",
         "usdc",
         "bitcoin",
-        "non-custodial"
+        "non-custodial",
+        "decentralized crypto payment gateway"
     ],
     "homepage": "https://blokbay.com/crypto-payment-gateway/prestashop",
     "authors": [
