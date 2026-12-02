@@ -18,7 +18,7 @@ Month ends are kept (31 January, 28 February, 31 March). A plan can have a fixed
 
 ## Install
 1. Back office > Modules > Module Manager > **Upload a module** > `blokbay-crypto-subscriptions-prestashop.zip` (folder `blokbaysubscriptions`).
-2. **Configure**: with the Blokbay crypto payments module (`blokbay`) installed, leave the three keys empty: its keys are used. Otherwise paste the secret key, the public key and the webhook signing secret from the Blokbay dashboard (Payments on your site).
+2. **Connect**: click **Connect with Blokbay** (or start with just a wallet and an email) and the keys and the webhook are set up for you. If the Blokbay crypto payments module (`blokbay`) or another Blokbay module is already connected, this page shows the status of that account and its keys are shared: a shop has one Blokbay account. API keys by hand stay available under Advanced settings.
 3. Webhook: Blokbay has one webhook URL per account. With the `blokbay` module keep its URL (`/module/blokbay/webhook`): renewal payments are read from it too. Without it, set the URL shown on the module page.
 4. Add the subscription products (product ID, billing period, number of payments).
 5. Optional: call the cron address shown on the module page every hour. Without it, renewals are checked once an hour during the visits of the shop.

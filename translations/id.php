@@ -23,7 +23,6 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ea4788705e6873b
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_85a84b50cc7f778aa61026ccc171ebd4'] = 'Batalkan langganan ini?';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_a149e85a44aeec9140e92733d9ed694e'] = 'Dibatalkan';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ef1905035954fd670a833a5db318cb09'] = 'Pilih periode penagihan.';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_4c689fde0ca0c8a66d46831f0e4bcc01'] = 'Hubungkan akun Blokbay kamu: selama kunci rahasia belum disimpan, metode ini disembunyikan saat checkout.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_02aa81e484bfad852403ad9ae7d30215'] = 'Cron job (opsional)';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_cefb91e995ff732764aac2446f1440c9'] = 'Langganan kripto';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_1805e87a1a168e3c69b9e1e6063f73d3'] = 'Langganan kripto #%1$d diperpanjang. Pembayaran berikutnya: %2$s.';
@@ -50,6 +49,7 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ba86e90d7df68fa
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_2fb04ff1f9199724651a3b86162737da'] = 'Jumlah pembayaran';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_6901ae47f07ce89af4b1a8f16403046e'] = 'Jumlah pembayaran: %d';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f3281b521907ebf444e548e25e9f5dcd'] = 'Satu URL webhook per akun Blokbay: pertahankan URL modul pembayaran kripto Blokbay (%s). Pembayaran modul ini juga dibaca dari sana.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bb4ccf2e4dd67b05a20c1655e881cdbe'] = 'Buka pengaturan %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bc545ea43a8a47836c2f118f18fa45de'] = 'Opsional. Total jumlah pembayaran, termasuk yang pertama. Kosongkan untuk langganan yang berjalan sampai dibatalkan.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_d2616f081d80ac1458da8ead743d9483'] = 'Pesanan %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f19c2d05da95f4e4b9807691ae6f78c8'] = 'Bayar dengan kripto (USDT, USDC, ETH, BTC, atau SOL). Perpanjangan dibayar dengan tautan yang dikirim lewat email: tidak ada tagihan otomatis.';
@@ -92,10 +92,10 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_c247e1a433663a2
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ed2c02c3e0726ba1548c5b5aa0567632'] = 'Jumlah pembayaran harus bilangan bulat (kosong = sampai dibatalkan).';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b9d26efb48a30068d1f5760697321354'] = 'Harga reguler dibayar saat mendaftar lalu sekali setiap periode, dengan tautan pembayaran kripto yang dikirim lewat email.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_468e77120742d904c8c740d97695663f'] = 'Perpanjangan %1$s jatuh tempo pada %2$s dan belum dibayar. Jumlah: %3$s. Bayar sebelum %4$s agar langganan kamu tetap aktif.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f027d2032df7e3fd5ea1f47f368eec98'] = 'Modul ini memakai koneksi Blokbay dari modul Blokbay lain (%s): hubungkan atau hubungkan ulang akun Anda di sana, sekali untuk semua.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_de4188a7cdae2cda4d3eb1e45b22cfe9'] = 'Tautan pembayaran ini tidak valid.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_19f97cba730448765a3028801a8bc882'] = 'Langganan ini tidak dapat diubah.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b804d08411b1386874fc775be0588d59'] = 'Sampai dibatalkan';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_28991cce552a9967cbd58f91bd0b3798'] = 'Memakai kunci dari modul pembayaran kripto Blokbay.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_8fd2d8b059c4f60aea83c8163b172fb0'] = 'Kami belum menerima pembayaran perpanjangan, jadi langganan kamu untuk %1$s ditangguhkan. Bayar sekarang untuk langsung mengaktifkannya kembali. Tanpa pembayaran, langganan kedaluwarsa pada %2$s.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_953ae48f78d4ab5a30089b327bc5582b'] = 'Rahasia tanda tangan webhook';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b2e03c3a3b9da78a84631919288f0ffb'] = 'Paket mingguan, bulanan, atau tahunan yang dibayar dengan USDT, USDC, ETH, BTC, atau SOL. Setiap perpanjangan berupa tautan pembayaran yang dikirim lewat email, dibayar langsung ke wallet-mu. 1% per pembayaran, tanpa biaya bulanan.';

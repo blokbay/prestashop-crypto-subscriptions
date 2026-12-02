@@ -23,7 +23,6 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ea4788705e6873b
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_85a84b50cc7f778aa61026ccc171ebd4'] = '要取消此订阅吗？';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_a149e85a44aeec9140e92733d9ed694e'] = '已取消';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ef1905035954fd670a833a5db318cb09'] = '请选择计费周期。';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_4c689fde0ca0c8a66d46831f0e4bcc01'] = '连接你的 Blokbay 账户：在保存私钥之前，结账时不会显示此付款方式。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_02aa81e484bfad852403ad9ae7d30215'] = '定时任务（可选）';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_cefb91e995ff732764aac2446f1440c9'] = '加密货币订阅';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_1805e87a1a168e3c69b9e1e6063f73d3'] = '加密货币订阅 #%1$d 已续订。下次付款：%2$s。';
@@ -50,6 +49,7 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ba86e90d7df68fa
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_2fb04ff1f9199724651a3b86162737da'] = '付款次数';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_6901ae47f07ce89af4b1a8f16403046e'] = '付款次数：%d';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f3281b521907ebf444e548e25e9f5dcd'] = '每个 Blokbay 账户只有一个 Webhook URL：请保留 Blokbay 加密货币支付模块的 URL（%s）。本模块的付款也会从那里读取。';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bb4ccf2e4dd67b05a20c1655e881cdbe'] = '打开 %s 的设置';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bc545ea43a8a47836c2f118f18fa45de'] = '可选。付款总次数，包括第一次。留空则订阅持续到取消为止。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_d2616f081d80ac1458da8ead743d9483'] = '订单 %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f19c2d05da95f4e4b9807691ae6f78c8'] = '使用加密货币付款（USDT、USDC、ETH、BTC 或 SOL）。续订通过电子邮件发送的链接支付：不会自动扣款。';
@@ -92,10 +92,10 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_c247e1a433663a2
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ed2c02c3e0726ba1548c5b5aa0567632'] = '付款次数必须是整数（留空 = 直到取消）。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b9d26efb48a30068d1f5760697321354'] = '常规价格在注册时支付，之后每个周期支付一次，付款链接通过电子邮件发送。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_468e77120742d904c8c740d97695663f'] = '%1$s 的续订已于 %2$s 到期，尚未付款。金额：%3$s。请在 %4$s 前付款以保持订阅有效。';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f027d2032df7e3fd5ea1f47f368eec98'] = '此模块使用另一个 Blokbay 模块（%s）的 Blokbay 连接：请在那里连接或重新连接您的账户，一次即可适用于所有模块。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_de4188a7cdae2cda4d3eb1e45b22cfe9'] = '此付款链接无效。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_19f97cba730448765a3028801a8bc882'] = '此订阅无法更改。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b804d08411b1386874fc775be0588d59'] = '直到取消';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_28991cce552a9967cbd58f91bd0b3798'] = '正在使用 Blokbay 加密货币支付模块的密钥。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_8fd2d8b059c4f60aea83c8163b172fb0'] = '我们未收到续订付款，因此你的 %1$s 订阅已暂停。立即付款即可马上恢复。如未付款，订阅将于 %2$s 过期。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_953ae48f78d4ab5a30089b327bc5582b'] = 'Webhook 签名密钥';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b2e03c3a3b9da78a84631919288f0ffb'] = '按周、按月或按年的方案，以 USDT、USDC、ETH、BTC 或 SOL 支付。每次续订都是通过邮件发送的付款链接，款项直接进入你的钱包。每笔付款 1%，无月费。';

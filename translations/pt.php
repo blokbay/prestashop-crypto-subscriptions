@@ -23,7 +23,6 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ea4788705e6873b
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_85a84b50cc7f778aa61026ccc171ebd4'] = 'Cancelar esta assinatura?';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_a149e85a44aeec9140e92733d9ed694e'] = 'Cancelada';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ef1905035954fd670a833a5db318cb09'] = 'Escolha o período de cobrança.';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_4c689fde0ca0c8a66d46831f0e4bcc01'] = 'Conecte sua conta Blokbay: enquanto nenhuma chave secreta for salva, o método fica oculto no checkout.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_02aa81e484bfad852403ad9ae7d30215'] = 'Tarefa cron (opcional)';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_cefb91e995ff732764aac2446f1440c9'] = 'Assinatura em cripto';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_1805e87a1a168e3c69b9e1e6063f73d3'] = 'Assinatura em cripto nº %1$d renovada. Próximo pagamento: %2$s.';
@@ -50,6 +49,7 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ba86e90d7df68fa
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_2fb04ff1f9199724651a3b86162737da'] = 'Número de pagamentos';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_6901ae47f07ce89af4b1a8f16403046e'] = 'Número de pagamentos: %d';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f3281b521907ebf444e548e25e9f5dcd'] = 'Uma URL de webhook por conta Blokbay: mantenha a URL do módulo de pagamentos em cripto da Blokbay (%s). Os pagamentos deste módulo também são lidos dela.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bb4ccf2e4dd67b05a20c1655e881cdbe'] = 'Abrir as definições de %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bc545ea43a8a47836c2f118f18fa45de'] = 'Opcional. Número total de pagamentos, incluindo o primeiro. Deixe em branco para uma assinatura que dure até ser cancelada.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_d2616f081d80ac1458da8ead743d9483'] = 'Pedido %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f19c2d05da95f4e4b9807691ae6f78c8'] = 'Pague em cripto (USDT, USDC, ETH, BTC ou SOL). As renovações são pagas com um link enviado por e-mail: nada é cobrado automaticamente.';
@@ -92,10 +92,10 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_c247e1a433663a2
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ed2c02c3e0726ba1548c5b5aa0567632'] = 'O número de pagamentos deve ser um número inteiro (vazio = até o cancelamento).';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b9d26efb48a30068d1f5760697321354'] = 'O preço normal é pago na assinatura e depois uma vez por período, com um link de pagamento em cripto enviado por e-mail.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_468e77120742d904c8c740d97695663f'] = 'A renovação de %1$s venceu em %2$s e ainda não foi paga. Valor: %3$s. Pague até %4$s para manter sua assinatura ativa.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f027d2032df7e3fd5ea1f47f368eec98'] = 'Este módulo usa a ligação à Blokbay de outro módulo Blokbay (%s): ligue ou volte a ligar a sua conta lá, uma só vez para todos.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_de4188a7cdae2cda4d3eb1e45b22cfe9'] = 'Este link de pagamento não é válido.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_19f97cba730448765a3028801a8bc882'] = 'Esta assinatura não pode ser alterada.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b804d08411b1386874fc775be0588d59'] = 'Até ser cancelada';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_28991cce552a9967cbd58f91bd0b3798'] = 'Usando as chaves do módulo de pagamentos em cripto da Blokbay.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_8fd2d8b059c4f60aea83c8163b172fb0'] = 'Não recebemos o pagamento da renovação, por isso sua assinatura de %1$s está suspensa. Pague agora para reativá-la na hora. Sem pagamento, ela expira em %2$s.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_953ae48f78d4ab5a30089b327bc5582b'] = 'Segredo de assinatura do webhook';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b2e03c3a3b9da78a84631919288f0ffb'] = 'Planos semanais, mensais ou anuais pagos em USDT, USDC, ETH, BTC ou SOL. Cada renovação é um link de pagamento enviado por e-mail, pago direto na sua carteira. 1% por pagamento, sem mensalidade.';

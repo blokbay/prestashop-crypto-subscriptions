@@ -23,7 +23,6 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ea4788705e6873b
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_85a84b50cc7f778aa61026ccc171ebd4'] = 'هل تريد إلغاء هذا الاشتراك؟';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_a149e85a44aeec9140e92733d9ed694e'] = 'ملغى';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ef1905035954fd670a833a5db318cb09'] = 'اختر فترة الفوترة.';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_4c689fde0ca0c8a66d46831f0e4bcc01'] = 'اربط حسابك في Blokbay: إلى أن يتم حفظ مفتاح سري، تبقى طريقة الدفع مخفية عند إتمام الطلب.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_02aa81e484bfad852403ad9ae7d30215'] = 'مهمة cron (اختياري)';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_cefb91e995ff732764aac2446f1440c9'] = 'اشتراك بالعملات المشفرة';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_1805e87a1a168e3c69b9e1e6063f73d3'] = 'تم تجديد الاشتراك بالعملات المشفرة رقم #%1$d. الدفعة التالية: %2$s.';
@@ -50,6 +49,7 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ba86e90d7df68fa
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_2fb04ff1f9199724651a3b86162737da'] = 'عدد الدفعات';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_6901ae47f07ce89af4b1a8f16403046e'] = 'عدد الدفعات: %d';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f3281b521907ebf444e548e25e9f5dcd'] = 'عنوان webhook واحد لكل حساب Blokbay: أبقِ عنوان وحدة Blokbay للمدفوعات بالعملات المشفرة (%s). تُقرأ مدفوعات هذه الوحدة منه أيضًا.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bb4ccf2e4dd67b05a20c1655e881cdbe'] = 'فتح إعدادات %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bc545ea43a8a47836c2f118f18fa45de'] = 'اختياري. إجمالي عدد الدفعات، بما في ذلك الدفعة الأولى. اتركه فارغًا لاشتراك يستمر حتى يتم إلغاؤه.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_d2616f081d80ac1458da8ead743d9483'] = 'الطلب %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f19c2d05da95f4e4b9807691ae6f78c8'] = 'ادفع بالعملات المشفرة (USDT أو USDC أو ETH أو BTC أو SOL). تُدفع التجديدات عبر رابط يُرسل بالبريد الإلكتروني: لا يتم خصم أي مبلغ تلقائيًا.';
@@ -92,10 +92,10 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_c247e1a433663a2
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ed2c02c3e0726ba1548c5b5aa0567632'] = 'يجب أن يكون عدد الدفعات عددًا صحيحًا (فارغ = حتى الإلغاء).';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b9d26efb48a30068d1f5760697321354'] = 'يُدفع السعر العادي عند الاشتراك ثم مرة واحدة في كل فترة، عبر رابط دفع بالعملات المشفرة يُرسل بالبريد الإلكتروني.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_468e77120742d904c8c740d97695663f'] = 'كان تجديد %1$s مستحقًا بتاريخ %2$s ولم يتم دفعه بعد. المبلغ: %3$s. ادفع قبل %4$s للحفاظ على اشتراكك نشطًا.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f027d2032df7e3fd5ea1f47f368eec98'] = 'تستخدم هذه الوحدة اتصال Blokbay الخاص بوحدة Blokbay أخرى (%s): اربط حسابك أو أعد ربطه هناك مرة واحدة للجميع.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_de4188a7cdae2cda4d3eb1e45b22cfe9'] = 'رابط الدفع هذا غير صالح.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_19f97cba730448765a3028801a8bc882'] = 'لا يمكن تغيير هذا الاشتراك.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b804d08411b1386874fc775be0588d59'] = 'حتى الإلغاء';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_28991cce552a9967cbd58f91bd0b3798'] = 'يتم استخدام مفاتيح وحدة Blokbay للمدفوعات بالعملات المشفرة.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_8fd2d8b059c4f60aea83c8163b172fb0'] = 'لم نتلقَّ دفعة التجديد، لذلك تم تعليق اشتراكك في %1$s. ادفع الآن لإعادة تفعيله فورًا. بدون الدفع تنتهي صلاحيته في %2$s.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_953ae48f78d4ab5a30089b327bc5582b'] = 'سر توقيع webhook';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b2e03c3a3b9da78a84631919288f0ffb'] = 'خطط أسبوعية أو شهرية أو سنوية تُدفع بـ USDT أو USDC أو ETH أو BTC أو SOL. كل تجديد هو رابط دفع يُرسل بالبريد الإلكتروني ويُدفع مباشرة إلى محفظتك. 1% لكل دفعة، بلا رسوم شهرية.';

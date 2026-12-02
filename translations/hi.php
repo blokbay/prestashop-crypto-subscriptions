@@ -23,7 +23,6 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ea4788705e6873b
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_85a84b50cc7f778aa61026ccc171ebd4'] = 'यह सब्सक्रिप्शन रद्द करें?';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_a149e85a44aeec9140e92733d9ed694e'] = 'रद्द';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ef1905035954fd670a833a5db318cb09'] = 'बिलिंग अवधि चुनें।';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_4c689fde0ca0c8a66d46831f0e4bcc01'] = 'अपना Blokbay अकाउंट कनेक्ट करें: जब तक सीक्रेट कुंजी सेव नहीं होती, चेकआउट पर यह तरीका छिपा रहता है।';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_02aa81e484bfad852403ad9ae7d30215'] = 'Cron जॉब (वैकल्पिक)';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_cefb91e995ff732764aac2446f1440c9'] = 'क्रिप्टो सब्सक्रिप्शन';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_1805e87a1a168e3c69b9e1e6063f73d3'] = 'क्रिप्टो सब्सक्रिप्शन #%1$d रिन्यू हो गया। अगला पेमेंट: %2$s।';
@@ -50,6 +49,7 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ba86e90d7df68fa
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_2fb04ff1f9199724651a3b86162737da'] = 'पेमेंट की संख्या';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_6901ae47f07ce89af4b1a8f16403046e'] = 'पेमेंट की संख्या: %d';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f3281b521907ebf444e548e25e9f5dcd'] = 'हर Blokbay खाते के लिए एक ही वेबहुक URL: Blokbay क्रिप्टो भुगतान मॉड्यूल का URL (%s) रहने दें। इस मॉड्यूल के भुगतान भी वहीं से पढ़े जाते हैं।';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bb4ccf2e4dd67b05a20c1655e881cdbe'] = '%s की सेटिंग खोलें';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bc545ea43a8a47836c2f118f18fa45de'] = 'वैकल्पिक। पहले पेमेंट सहित पेमेंट की कुल संख्या। रद्द होने तक चलने वाले सब्सक्रिप्शन के लिए खाली छोड़ दें।';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_d2616f081d80ac1458da8ead743d9483'] = 'ऑर्डर %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f19c2d05da95f4e4b9807691ae6f78c8'] = 'क्रिप्टो में पेमेंट करें (USDT, USDC, ETH, BTC या SOL)। रिन्यूअल का पेमेंट ईमेल से भेजे गए लिंक से होता है: कुछ भी अपने आप चार्ज नहीं होता।';
@@ -92,10 +92,10 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_c247e1a433663a2
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ed2c02c3e0726ba1548c5b5aa0567632'] = 'भुगतानों की संख्या पूर्ण संख्या होनी चाहिए (खाली = रद्द होने तक)।';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b9d26efb48a30068d1f5760697321354'] = 'सामान्य कीमत का पेमेंट साइन-अप पर होता है और फिर हर अवधि में एक बार, ईमेल से भेजे गए क्रिप्टो पेमेंट लिंक से।';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_468e77120742d904c8c740d97695663f'] = '%1$s का रिन्यूअल %2$s को देय था और अभी तक उसका पेमेंट नहीं हुआ है। राशि: %3$s। अपना सब्सक्रिप्शन सक्रिय रखने के लिए %4$s तक पेमेंट करें।';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f027d2032df7e3fd5ea1f47f368eec98'] = 'यह मॉड्यूल किसी अन्य Blokbay मॉड्यूल (%s) के Blokbay कनेक्शन का उपयोग करता है: अपना खाता वहीं एक बार कनेक्ट या दोबारा कनेक्ट करें, सभी के लिए।';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_de4188a7cdae2cda4d3eb1e45b22cfe9'] = 'यह पेमेंट लिंक मान्य नहीं है।';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_19f97cba730448765a3028801a8bc882'] = 'यह सब्सक्रिप्शन बदला नहीं जा सकता।';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b804d08411b1386874fc775be0588d59'] = 'रद्द होने तक';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_28991cce552a9967cbd58f91bd0b3798'] = 'Blokbay क्रिप्टो भुगतान मॉड्यूल की कुंजियाँ इस्तेमाल हो रही हैं।';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_8fd2d8b059c4f60aea83c8163b172fb0'] = 'हमें रिन्यूअल का पेमेंट नहीं मिला, इसलिए %1$s का आपका सब्सक्रिप्शन निलंबित है। इसे तुरंत फिर से सक्रिय करने के लिए अभी पेमेंट करें। पेमेंट के बिना यह %2$s को समाप्त हो जाएगा।';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_953ae48f78d4ab5a30089b327bc5582b'] = 'Webhook साइनिंग सीक्रेट';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b2e03c3a3b9da78a84631919288f0ffb'] = 'USDT, USDC, ETH, BTC या SOL में भुगतान वाले साप्ताहिक, मासिक या वार्षिक प्लान। हर नवीनीकरण ईमेल से भेजा गया भुगतान लिंक है, जिसका भुगतान सीधे आपके वॉलेट में होता है। हर भुगतान पर 1%, कोई मासिक शुल्क नहीं।';

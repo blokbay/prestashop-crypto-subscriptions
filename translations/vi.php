@@ -23,7 +23,6 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ea4788705e6873b
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_85a84b50cc7f778aa61026ccc171ebd4'] = 'Hủy gói đăng ký này?';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_a149e85a44aeec9140e92733d9ed694e'] = 'Đã hủy';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ef1905035954fd670a833a5db318cb09'] = 'Hãy chọn chu kỳ thanh toán.';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_4c689fde0ca0c8a66d46831f0e4bcc01'] = 'Kết nối tài khoản Blokbay của bạn: cho đến khi lưu khóa bí mật, phương thức này vẫn bị ẩn khi thanh toán.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_02aa81e484bfad852403ad9ae7d30215'] = 'Cron job (tùy chọn)';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_cefb91e995ff732764aac2446f1440c9'] = 'Gói đăng ký crypto';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_1805e87a1a168e3c69b9e1e6063f73d3'] = 'Gói đăng ký crypto #%1$d đã được gia hạn. Thanh toán tiếp theo: %2$s.';
@@ -50,6 +49,7 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ba86e90d7df68fa
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_2fb04ff1f9199724651a3b86162737da'] = 'Số lần thanh toán';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_6901ae47f07ce89af4b1a8f16403046e'] = 'Số lần thanh toán: %d';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f3281b521907ebf444e548e25e9f5dcd'] = 'Mỗi tài khoản Blokbay chỉ có một URL webhook: giữ URL của mô-đun thanh toán crypto Blokbay (%s). Các thanh toán của mô-đun này cũng được đọc từ đó.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bb4ccf2e4dd67b05a20c1655e881cdbe'] = 'Mở cài đặt của %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bc545ea43a8a47836c2f118f18fa45de'] = 'Không bắt buộc. Tổng số lần thanh toán, tính cả lần đầu. Để trống cho gói đăng ký kéo dài đến khi bị hủy.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_d2616f081d80ac1458da8ead743d9483'] = 'Đơn hàng %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f19c2d05da95f4e4b9807691ae6f78c8'] = 'Thanh toán bằng crypto (USDT, USDC, ETH, BTC hoặc SOL). Các lần gia hạn được thanh toán qua liên kết gửi bằng email: không có khoản nào bị trừ tự động.';
@@ -92,10 +92,10 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_c247e1a433663a2
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ed2c02c3e0726ba1548c5b5aa0567632'] = 'Số lần thanh toán phải là số nguyên (để trống = đến khi hủy).';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b9d26efb48a30068d1f5760697321354'] = 'Giá thông thường được thanh toán khi đăng ký và sau đó mỗi kỳ một lần, bằng liên kết thanh toán crypto gửi qua email.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_468e77120742d904c8c740d97695663f'] = 'Gia hạn %1$s đã đến hạn vào %2$s và chưa được thanh toán. Số tiền: %3$s. Hãy thanh toán trước %4$s để giữ gói đăng ký còn hiệu lực.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f027d2032df7e3fd5ea1f47f368eec98'] = 'Mô-đun này dùng kết nối Blokbay của một mô-đun Blokbay khác (%s): hãy kết nối hoặc kết nối lại tài khoản ở đó, một lần cho tất cả.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_de4188a7cdae2cda4d3eb1e45b22cfe9'] = 'Liên kết thanh toán này không hợp lệ.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_19f97cba730448765a3028801a8bc882'] = 'Không thể thay đổi gói đăng ký này.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b804d08411b1386874fc775be0588d59'] = 'Cho đến khi hủy';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_28991cce552a9967cbd58f91bd0b3798'] = 'Đang dùng các khóa của mô-đun thanh toán crypto Blokbay.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_8fd2d8b059c4f60aea83c8163b172fb0'] = 'Chúng tôi chưa nhận được khoản thanh toán gia hạn, vì vậy gói đăng ký %1$s của bạn đã bị tạm ngưng. Thanh toán ngay để kích hoạt lại tức thì. Nếu không thanh toán, gói sẽ hết hạn vào %2$s.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_953ae48f78d4ab5a30089b327bc5582b'] = 'Mã bí mật ký webhook';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b2e03c3a3b9da78a84631919288f0ffb'] = 'Gói theo tuần, tháng hoặc năm thanh toán bằng USDT, USDC, ETH, BTC hoặc SOL. Mỗi lần gia hạn là một liên kết thanh toán gửi qua email, tiền vào thẳng ví của bạn. 1% mỗi giao dịch, không phí hằng tháng.';

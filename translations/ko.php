@@ -23,7 +23,6 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ea4788705e6873b
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_85a84b50cc7f778aa61026ccc171ebd4'] = '이 구독을 취소하시겠습니까?';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_a149e85a44aeec9140e92733d9ed694e'] = '취소됨';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ef1905035954fd670a833a5db318cb09'] = '결제 주기를 선택하세요.';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_4c689fde0ca0c8a66d46831f0e4bcc01'] = 'Blokbay 계정을 연결하세요. 비밀 키가 저장되기 전까지는 결제 화면에 이 결제 수단이 표시되지 않습니다.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_02aa81e484bfad852403ad9ae7d30215'] = '크론 작업(선택 사항)';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_cefb91e995ff732764aac2446f1440c9'] = '암호화폐 구독';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_1805e87a1a168e3c69b9e1e6063f73d3'] = '암호화폐 구독 #%1$d이(가) 갱신되었습니다. 다음 결제: %2$s.';
@@ -50,6 +49,7 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ba86e90d7df68fa
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_2fb04ff1f9199724651a3b86162737da'] = '결제 횟수';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_6901ae47f07ce89af4b1a8f16403046e'] = '결제 횟수: %d';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f3281b521907ebf444e548e25e9f5dcd'] = 'Blokbay 계정당 웹훅 URL은 하나입니다. Blokbay 암호화폐 결제 모듈의 URL(%s)을 그대로 두세요. 이 모듈의 결제도 그곳에서 읽습니다.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bb4ccf2e4dd67b05a20c1655e881cdbe'] = '%s 설정 열기';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bc545ea43a8a47836c2f118f18fa45de'] = '선택 사항. 첫 결제를 포함한 총 결제 횟수입니다. 취소할 때까지 계속되는 구독이라면 비워 두세요.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_d2616f081d80ac1458da8ead743d9483'] = '주문 %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f19c2d05da95f4e4b9807691ae6f78c8'] = '암호화폐(USDT, USDC, ETH, BTC 또는 SOL)로 결제합니다. 갱신은 이메일로 받은 링크로 결제하며, 자동으로 청구되지 않습니다.';
@@ -92,10 +92,10 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_c247e1a433663a2
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ed2c02c3e0726ba1548c5b5aa0567632'] = '결제 횟수는 정수여야 합니다(비우면 = 해지할 때까지).';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b9d26efb48a30068d1f5760697321354'] = '정가는 가입 시 결제하고, 이후 주기마다 한 번씩 이메일로 받은 암호화폐 결제 링크로 결제합니다.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_468e77120742d904c8c740d97695663f'] = '%1$s 갱신의 결제 기한은 %2$s였으며 아직 결제되지 않았습니다. 금액: %3$s. 구독을 유지하려면 %4$s까지 결제하세요.';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f027d2032df7e3fd5ea1f47f368eec98'] = '이 모듈은 다른 Blokbay 모듈(%s)의 Blokbay 연결을 사용합니다. 계정은 그곳에서 한 번만 연결하거나 다시 연결하면 모든 모듈에 적용됩니다.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_de4188a7cdae2cda4d3eb1e45b22cfe9'] = '이 결제 링크는 유효하지 않습니다.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_19f97cba730448765a3028801a8bc882'] = '이 구독은 변경할 수 없습니다.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b804d08411b1386874fc775be0588d59'] = '취소할 때까지';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_28991cce552a9967cbd58f91bd0b3798'] = 'Blokbay 암호화폐 결제 모듈의 키를 사용 중입니다.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_8fd2d8b059c4f60aea83c8163b172fb0'] = '갱신 결제가 확인되지 않아 %1$s 구독이 일시 중지되었습니다. 지금 결제하면 바로 다시 활성화됩니다. 결제하지 않으면 %2$s에 만료됩니다.';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_953ae48f78d4ab5a30089b327bc5582b'] = '웹훅 서명 비밀 값';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b2e03c3a3b9da78a84631919288f0ffb'] = 'USDT, USDC, ETH, BTC 또는 SOL로 결제하는 주간, 월간, 연간 플랜. 갱신할 때마다 이메일로 결제 링크가 발송되며 대금은 지갑으로 바로 들어옵니다. 결제당 1%, 월 이용료 없음.';

@@ -13,6 +13,7 @@ if (!defined('_PS_VERSION_')) {
 
 require_once __DIR__ . '/classes/BlokbaySubsApi.php';
 require_once __DIR__ . '/classes/BlokbaySubsBridge.php';
+require_once __DIR__ . '/classes/BlokbaySubsConnect.php';
 require_once __DIR__ . '/classes/BlokbaySubsSchedule.php';
 require_once __DIR__ . '/classes/BlokbaySubsStore.php';
 
@@ -27,6 +28,7 @@ class Blokbaysubscriptions extends PaymentModule
 {
     public const PREFIX = 'BLOKBAYSUBS';
     public const CONF = [
+        'BLOKBAYSUBS_CONNECTED', 'BLOKBAYSUBS_WEBHOOK_SEEN', 'BLOKBAYSUBS_COINS', 'BLOKBAYSUBS_CONNECT_STATUS', 'BLOKBAYSUBS_CONNECT_STATE',
         'BLOKBAYSUBS_SECRET_KEY', 'BLOKBAYSUBS_PUBLIC_KEY', 'BLOKBAYSUBS_WEBHOOK_SECRET', 'BLOKBAYSUBS_BASE_URL',
         'BLOKBAYSUBS_INVOICE_DAYS', 'BLOKBAYSUBS_REMINDER_DAYS', 'BLOKBAYSUBS_GRACE_DAYS', 'BLOKBAYSUBS_EXPIRE_DAYS',
         'BLOKBAYSUBS_CRON_TOKEN', 'BLOKBAYSUBS_SHOP_UID', 'BLOKBAYSUBS_OS_AWAITING', 'BLOKBAYSUBS_LAST_RUN',
@@ -45,7 +47,7 @@ class Blokbaysubscriptions extends PaymentModule
     {
         $this->name = 'blokbaysubscriptions';
         $this->tab = 'payments_gateways';
-        $this->version = '1.0.0';
+        $this->version = '1.1.0';
         $this->author = 'Blokbay';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -164,7 +166,7 @@ class Blokbaysubscriptions extends PaymentModule
         $option = new PaymentOption();
         $option->setModuleName($this->name)
             ->setCallToActionText($this->t('Pay with crypto'))
-            ->setAdditionalInformation(htmlspecialchars($this->t('Pay in crypto (USDT, USDC, ETH, BTC or SOL). Renewals are paid with a link sent by email: nothing is charged automatically.'), ENT_QUOTES, 'UTF-8'))
+            ->setAdditionalInformation(htmlspecialchars(BlokbaySubsBridge::onlyMyCoins(self::PREFIX, $this->t('Pay in crypto (USDT, USDC, ETH, BTC or SOL). Renewals are paid with a link sent by email: nothing is charged automatically.')), ENT_QUOTES, 'UTF-8'))
             ->setAction($this->context->link->getModuleLink($this->name, 'pay', [], true));
 
         return [$option];
@@ -349,6 +351,7 @@ class Blokbaysubscriptions extends PaymentModule
         if (!$v['ok']) {
             return $shared ? null : [400, $v['error']];
         }
+        Configuration::updateValue(self::PREFIX . '_WEBHOOK_SEEN', (string) time());
         if ($v['event']['type'] === 'ping') {
             return $shared ? null : [200, 'pong'];
         }
@@ -956,6 +959,7 @@ class Blokbaysubscriptions extends PaymentModule
 
     public function getContent()
     {
+        BlokbaySubsBridge::connectActions($this, self::PREFIX, 'prestashop-subscriptions');
         $out = '';
         $adminUrl = AdminController::$currentIndex . '&configure=' . $this->name . '&token=' . Tools::getAdminTokenLite('AdminModules');
         if (Tools::isSubmit('submitBlokbaysubs')) {
@@ -985,12 +989,7 @@ class Blokbaysubscriptions extends PaymentModule
         if (Validate::isLoadedObject($default) && !BlokbaySubsApi::supported($default->iso_code)) {
             $out .= $this->displayWarning(sprintf($this->t('Blokbay accepts prices in %2$s. This store works in %1$s, so the crypto payment method stays hidden at checkout.'), $default->iso_code, implode(', ', array_keys(BlokbaySubsApi::CURRENCIES))));
         }
-        $k = $this->keys();
-        if ($k['secret'] === '') {
-            $out .= $this->displayWarning($this->t('Connect your Blokbay account: until a secret key is saved, the method stays hidden at checkout.'));
-        } elseif (!$k['own']) {
-            $out .= $this->displayConfirmation($this->t('Using the keys of the Blokbay crypto payments module.'));
-        }
+        $out .= BlokbaySubsBridge::connectHtml($this, self::PREFIX);
         $webhook = $this->context->link->getModuleLink($this->name, 'webhook', [], true);
         $gatewayWebhook = Module::isInstalled('blokbay') ? $this->context->link->getModuleLink('blokbay', 'webhook', [], true) : '';
         $form = ['form' => [
@@ -999,14 +998,22 @@ class Blokbaysubscriptions extends PaymentModule
                 ? sprintf($this->t('One webhook URL per Blokbay account: keep the URL of the Blokbay crypto payments module (%s). Payments of this module are read from it too.'), $gatewayWebhook)
                 : sprintf($this->t('In Blokbay (Payments on your site) set the webhook URL to: %s'), $webhook),
             'input' => [
-                ['type' => 'text', 'label' => $this->t('Secret key'), 'name' => 'BLOKBAYSUBS_SECRET_KEY', 'desc' => $this->t('Leave the three keys empty to use the keys already saved in the Blokbay crypto payments module.')],
-                ['type' => 'text', 'label' => $this->t('Public key'), 'name' => 'BLOKBAYSUBS_PUBLIC_KEY'],
-                ['type' => 'text', 'label' => $this->t('Webhook signing secret'), 'name' => 'BLOKBAYSUBS_WEBHOOK_SECRET', 'desc' => $this->t('Saved. Leave empty to keep it.')],
-                ['type' => 'text', 'label' => $this->t('API address'), 'name' => 'BLOKBAYSUBS_BASE_URL', 'desc' => $this->t('Leave as it is.')],
                 ['type' => 'text', 'label' => $this->t('Send the payment link'), 'name' => 'BLOKBAYSUBS_INVOICE_DAYS', 'class' => 'fixed-width-sm', 'desc' => $this->t('Days before the due date.')],
                 ['type' => 'text', 'label' => $this->t('Reminders'), 'name' => 'BLOKBAYSUBS_REMINDER_DAYS', 'class' => 'fixed-width-md', 'desc' => $this->t('Days after the due date, separated by commas (0 = on the due date). Leave empty for no reminders.')],
                 ['type' => 'text', 'label' => $this->t('Grace period'), 'name' => 'BLOKBAYSUBS_GRACE_DAYS', 'class' => 'fixed-width-sm', 'desc' => $this->t('Days after the due date during which an unpaid subscription stays active. Then it is suspended.')],
                 ['type' => 'text', 'label' => $this->t('Expiry'), 'name' => 'BLOKBAYSUBS_EXPIRE_DAYS', 'class' => 'fixed-width-sm', 'desc' => $this->t('Days after the suspension: if the renewal is still unpaid, the subscription expires and the renewal order is cancelled.')],
+            ],
+            'submit' => ['title' => $this->t('Save')],
+        ]];
+        list($advancedTitle, $advancedNote) = BlokbaySubsBridge::connectCore(self::PREFIX)->advanced();
+        $formKeys = ['form' => [
+            'legend' => ['title' => $advancedTitle],
+            'description' => $advancedNote,
+            'input' => [
+                ['type' => 'text', 'label' => $this->t('Secret key'), 'name' => 'BLOKBAYSUBS_SECRET_KEY', 'desc' => $this->t('Leave the three keys empty to use the keys already saved in the Blokbay crypto payments module.')],
+                ['type' => 'text', 'label' => $this->t('Public key'), 'name' => 'BLOKBAYSUBS_PUBLIC_KEY'],
+                ['type' => 'text', 'label' => $this->t('Webhook signing secret'), 'name' => 'BLOKBAYSUBS_WEBHOOK_SECRET', 'desc' => $this->t('Saved. Leave empty to keep it.')],
+                ['type' => 'text', 'label' => $this->t('API address'), 'name' => 'BLOKBAYSUBS_BASE_URL', 'desc' => $this->t('Leave as it is.')],
             ],
             'submit' => ['title' => $this->t('Save')],
         ]];
@@ -1084,6 +1091,6 @@ class Blokbaysubscriptions extends PaymentModule
             ],
         ]);
 
-        return $out . $helper->generateForm([$form]) . $this->display(__FILE__, 'views/templates/admin/configure.tpl');
+        return $out . $helper->generateForm([$form, $formKeys]) . $this->display(__FILE__, 'views/templates/admin/configure.tpl');
     }
 }

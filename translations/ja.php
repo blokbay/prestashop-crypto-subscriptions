@@ -23,7 +23,6 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ea4788705e6873b
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_85a84b50cc7f778aa61026ccc171ebd4'] = 'このサブスクリプションをキャンセルしますか？';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_a149e85a44aeec9140e92733d9ed694e'] = 'キャンセル済み';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ef1905035954fd670a833a5db318cb09'] = '請求期間を選んでください。';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_4c689fde0ca0c8a66d46831f0e4bcc01'] = 'Blokbay アカウントを接続してください。シークレットキーが保存されるまで、チェックアウトでこの支払い方法は表示されません。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_02aa81e484bfad852403ad9ae7d30215'] = 'cron ジョブ（任意）';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_cefb91e995ff732764aac2446f1440c9'] = '暗号資産サブスクリプション';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_1805e87a1a168e3c69b9e1e6063f73d3'] = '暗号資産サブスクリプション #%1$d を更新しました。次回の支払い: %2$s。';
@@ -50,6 +49,7 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ba86e90d7df68fa
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_2fb04ff1f9199724651a3b86162737da'] = '支払い回数';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_6901ae47f07ce89af4b1a8f16403046e'] = '支払い回数: %d';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f3281b521907ebf444e548e25e9f5dcd'] = 'Blokbay アカウントごとに Webhook URL は 1 つです。Blokbay 暗号資産決済モジュールの URL（%s）のままにしてください。このモジュールの支払いもそこから読み取ります。';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bb4ccf2e4dd67b05a20c1655e881cdbe'] = '%s の設定を開く';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_bc545ea43a8a47836c2f118f18fa45de'] = '任意。初回を含む支払いの合計回数です。キャンセルされるまで継続するサブスクリプションの場合は空欄にしてください。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_d2616f081d80ac1458da8ead743d9483'] = '注文 %s';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f19c2d05da95f4e4b9807691ae6f78c8'] = '暗号資産 (USDT、USDC、ETH、BTC、SOL) で支払います。更新はメールで送られるリンクで支払います。自動で請求されることはありません。';
@@ -92,10 +92,10 @@ $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_c247e1a433663a2
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_ed2c02c3e0726ba1548c5b5aa0567632'] = '支払い回数は整数で入力してください（空欄 = 解約まで）。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b9d26efb48a30068d1f5760697321354'] = '通常価格は登録時に支払い、その後は期間ごとに1回、メールで送られる暗号資産の支払いリンクで支払います。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_468e77120742d904c8c740d97695663f'] = '%1$s の更新は %2$s が支払期日でしたが、まだお支払いいただいていません。金額: %3$s。サブスクリプションを継続するには %4$s までにお支払いください。';
+$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_f027d2032df7e3fd5ea1f47f368eec98'] = 'このモジュールは別の Blokbay モジュール（%s）の Blokbay 接続を使います。アカウントの接続や再接続はそちらで一度行えば、すべてに適用されます。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_de4188a7cdae2cda4d3eb1e45b22cfe9'] = 'この支払いリンクは無効です。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_19f97cba730448765a3028801a8bc882'] = 'このサブスクリプションは変更できません。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b804d08411b1386874fc775be0588d59'] = 'キャンセルまで';
-$_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_28991cce552a9967cbd58f91bd0b3798'] = 'Blokbay 暗号資産決済モジュールのキーを使用しています。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_8fd2d8b059c4f60aea83c8163b172fb0'] = '更新のお支払いを確認できなかったため、%1$s のサブスクリプションは停止されました。今すぐお支払いいただくと、すぐに再開されます。お支払いがない場合、%2$s に期限切れになります。';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_953ae48f78d4ab5a30089b327bc5582b'] = 'Webhook の署名シークレット';
 $_MODULE['<{blokbaysubscriptions}prestashop>blokbaysubscriptions_b2e03c3a3b9da78a84631919288f0ffb'] = 'USDT、USDC、ETH、BTC、SOL で支払う週・月・年単位のプラン。更新のたびにメールで支払いリンクが届き、代金はあなたのウォレットに直接入ります。1 回の支払いにつき 1%、月額料金なし。';
