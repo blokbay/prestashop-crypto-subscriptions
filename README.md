@@ -1,5 +1,7 @@
 # Blokbay Crypto Subscriptions for PrestaShop (1.7.6 to 9.x)
 
+> **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
+
 **All Blokbay crypto payment plugins and guides: https://blokbay.com/crypto-payment-gateway#plugins**
 
 Weekly, monthly or yearly plans paid in USDT, USDC, ETH, BTC or SOL. Every payment goes from your customer straight to your wallet: Blokbay never holds the money, withholds 1% of each payment and charges no monthly fee. No documents to send: open your Blokbay account with your email, add your wallet and paste your keys.
