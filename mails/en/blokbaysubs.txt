@@ -1,0 +1,9 @@
+{heading}
+
+{message}
+
+{pay_text}
+
+{account_text} {account_url}
+
+{shop_name}

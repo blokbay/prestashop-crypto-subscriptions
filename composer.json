@@ -1,0 +1,49 @@
+{
+    "name": "blokbay/prestashop-crypto-subscriptions",
+    "description": "Blokbay Crypto Subscriptions for PrestaShop: weekly, monthly or yearly plans paid in USDT, USDC, ETH, BTC or SOL straight to the merchant wallet. Every renewal is a payment link sent by email. 1% per payment.",
+    "type": "prestashop-module",
+    "license": "MIT",
+    "keywords": [
+        "prestashop",
+        "prestashop-module",
+        "subscriptions",
+        "recurring payments",
+        "crypto subscriptions",
+        "crypto payments",
+        "usdt",
+        "usdc",
+        "bitcoin",
+        "non-custodial"
+    ],
+    "homepage": "https://blokbay.com/crypto-payment-gateway/prestashop",
+    "authors": [
+        {
+            "name": "Blokbay",
+            "email": "mail@blokbay.com",
+            "homepage": "https://blokbay.com"
+        }
+    ],
+    "support": {
+        "email": "mail@blokbay.com",
+        "docs": "https://blokbay.com/docs/api",
+        "source": "https://github.com/blokbay/prestashop-crypto-subscriptions"
+    },
+    "require": {
+        "php": ">=7.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "composer/installers": "^1.0 || ^2.0"
+    },
+    "autoload": {
+        "classmap": [
+            "blokbaysubscriptions.php",
+            "classes/"
+        ]
+    },
+    "extra": {
+        "installer-name": "blokbaysubscriptions"
+    },
+    "config": {
+        "prepend-autoloader": false
+    }
+}
