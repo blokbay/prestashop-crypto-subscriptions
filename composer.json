@@ -1,6 +1,6 @@
 {
     "name": "blokbay/prestashop-crypto-subscriptions",
-    "description": "Crypto subscriptions for PrestaShop by Blokbay, a decentralized crypto payment gateway: weekly, monthly or yearly plans paid in USDT, USDC, ETH, BTC or SOL straight to your own wallet.",
+    "description": "Decentralized Crypto Payment Gateway. Crypto subscriptions for PrestaShop by Blokbay, a decentralized crypto payment gateway: weekly, monthly or yearly plans paid in USDT, USDC, ETH, BTC or SOL straight to your own wallet.",
     "type": "prestashop-module",
     "license": "MIT",
     "keywords": [
