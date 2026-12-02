@@ -36,3 +36,11 @@ Month ends are kept (31 January, 28 February, 31 March). A plan can have a fixed
 You remain the seller: you are responsible for your shop, your products and your obligations towards your customers, including taxes and invoices.
 
 License: MIT (see LICENSE).
+
+## Test mode
+
+In the Blokbay dashboard ([Payments on your site](https://blokbay.com/dashboard/gateway)) turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.
+
+Warning: while test mode is on, real orders on your site can also be marked as paid without any payment. Turn it off before you go back to real sales.
+
+A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.
