@@ -83,6 +83,7 @@ class BlokbaySubsStore
                 `created_at` DATETIME NOT NULL,
                 KEY `id_order` (`id_order`)
             ) ENGINE=' . $engine . ' DEFAULT CHARSET=utf8mb4',
+            self::claimTableSql(),
         ];
         foreach ($sql as $q) {
             if (!Db::getInstance()->execute($q)) {
@@ -95,7 +96,7 @@ class BlokbaySubsStore
 
     public static function uninstall()
     {
-        foreach (['blokbaysubs_product', 'blokbaysubs_subscription', 'blokbaysubs_renewal', 'blokbaysubs_payment'] as $t) {
+        foreach (['blokbaysubs_product', 'blokbaysubs_subscription', 'blokbaysubs_renewal', 'blokbaysubs_payment', 'blokbaysubs_claim'] as $t) {
             Db::getInstance()->execute('DROP TABLE IF EXISTS ' . self::t($t));
         }
 
@@ -223,6 +224,40 @@ class BlokbaySubsStore
     public static function hasParent($idOrder)
     {
         return (bool) Db::getInstance()->getValue('SELECT 1 FROM ' . self::t('blokbaysubs_subscription') . ' WHERE `parent` = ' . (int) $idOrder);
+    }
+
+    /* One set of subscriptions per order */
+
+    private static function claimTableSql()
+    {
+        return 'CREATE TABLE IF NOT EXISTS ' . self::t('blokbaysubs_claim') . ' (
+                `id_order` INT UNSIGNED NOT NULL PRIMARY KEY
+            ) ENGINE=' . _MYSQL_ENGINE_ . ' DEFAULT CHARSET=utf8mb4';
+    }
+
+    /**
+     * Atomic claim of an order (primary key): false when another request already claimed it. Installations made before the table
+     * existed create it at their first paid order (only when the insert fails, so no table statement runs on every order).
+     */
+    public static function claimOrder($idOrder)
+    {
+        $insert = 'INSERT IGNORE INTO ' . self::t('blokbaysubs_claim') . ' (`id_order`) VALUES (' . (int) $idOrder . ')';
+        try {
+            $ok = Db::getInstance()->execute($insert);
+        } catch (Exception $e) {
+            $ok = false;
+        }
+        if (!$ok) {
+            Db::getInstance()->execute(self::claimTableSql());
+            Db::getInstance()->execute($insert);
+        }
+
+        return Db::getInstance()->Affected_Rows() > 0;
+    }
+
+    public static function releaseOrder($idOrder)
+    {
+        return Db::getInstance()->execute('DELETE FROM ' . self::t('blokbaysubs_claim') . ' WHERE `id_order` = ' . (int) $idOrder);
     }
 
     /* Renewal orders */

@@ -47,7 +47,7 @@ class Blokbaysubscriptions extends PaymentModule
     {
         $this->name = 'blokbaysubscriptions';
         $this->tab = 'payments_gateways';
-        $this->version = '1.1.0';
+        $this->version = '1.1.1';
         $this->author = 'Blokbay';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -450,46 +450,57 @@ class Blokbaysubscriptions extends PaymentModule
         if (!Validate::isLoadedObject($order)) {
             return $ids;
         }
-        $paidAt = $paidAt === null ? time() : (int) $paidAt;
-        $currency = new Currency((int) $order->id_currency);
-        $customer = new Customer((int) $order->id_customer);
-        $iso = Language::getIsoById((int) $order->id_lang);
-        foreach ($order->getProducts() as $line) {
-            $plan = BlokbaySubsStore::productPlan((int) $line['product_id']);
-            if (!$plan) {
-                continue;
+        // Two requests for the same paid order (webhook and status check) must not both create the subscriptions.
+        if (!BlokbaySubsStore::claimOrder((int) $order->id) || BlokbaySubsStore::hasParent((int) $order->id)) {
+            return $ids;
+        }
+        try {
+            $paidAt = $paidAt === null ? time() : (int) $paidAt;
+            $currency = new Currency((int) $order->id_currency);
+            $customer = new Customer((int) $order->id_customer);
+            $iso = Language::getIsoById((int) $order->id_lang);
+            foreach ($order->getProducts() as $line) {
+                $plan = BlokbaySubsStore::productPlan((int) $line['product_id']);
+                if (!$plan) {
+                    continue;
+                }
+                $start = BlokbaySubsSchedule::start($paidAt, $plan['period']);
+                $id = BlokbaySubsStore::create([
+                    'id_shop' => (int) $order->id_shop,
+                    'id_customer' => (int) $order->id_customer,
+                    'id_lang' => (int) $order->id_lang,
+                    'email' => (string) $customer->email,
+                    'id_product' => (int) $line['product_id'],
+                    'id_product_attribute' => (int) $line['product_attribute_id'],
+                    'name' => Tools::substr((string) $line['product_name'], 0, 250),
+                    'qty' => max(1, (int) $line['product_quantity']),
+                    'unit_price_te' => (string) (float) $line['unit_price_tax_excl'],
+                    'amount' => BlokbaySubsApi::amount($line['total_price_tax_incl'], $currency->iso_code),
+                    'id_currency' => (int) $order->id_currency,
+                    'currency' => strtoupper((string) $currency->iso_code),
+                    'period' => $plan['period'],
+                    'length' => (int) $plan['length'],
+                    'payments' => 1,
+                    'anchor' => (int) $start['anchor'],
+                    'next' => (int) $start['next'],
+                    'status' => 'active',
+                    'parent' => (int) $order->id,
+                    'id_address_delivery' => (int) $order->id_address_delivery,
+                    'id_address_invoice' => (int) $order->id_address_invoice,
+                    'id_carrier' => (int) $order->id_carrier,
+                    'started' => $paidAt,
+                ]);
+                if (!$id) {
+                    continue;
+                }
+                $this->privateNote($order, sprintf($this->t('Crypto subscription #%1$d started. Next payment: %2$s.', $iso), $id, $this->dateText($start['next'], (int) $order->id_lang)));
+                $ids[] = $id;
             }
-            $start = BlokbaySubsSchedule::start($paidAt, $plan['period']);
-            $id = BlokbaySubsStore::create([
-                'id_shop' => (int) $order->id_shop,
-                'id_customer' => (int) $order->id_customer,
-                'id_lang' => (int) $order->id_lang,
-                'email' => (string) $customer->email,
-                'id_product' => (int) $line['product_id'],
-                'id_product_attribute' => (int) $line['product_attribute_id'],
-                'name' => Tools::substr((string) $line['product_name'], 0, 250),
-                'qty' => max(1, (int) $line['product_quantity']),
-                'unit_price_te' => (string) (float) $line['unit_price_tax_excl'],
-                'amount' => BlokbaySubsApi::amount($line['total_price_tax_incl'], $currency->iso_code),
-                'id_currency' => (int) $order->id_currency,
-                'currency' => strtoupper((string) $currency->iso_code),
-                'period' => $plan['period'],
-                'length' => (int) $plan['length'],
-                'payments' => 1,
-                'anchor' => (int) $start['anchor'],
-                'next' => (int) $start['next'],
-                'status' => 'active',
-                'parent' => (int) $order->id,
-                'id_address_delivery' => (int) $order->id_address_delivery,
-                'id_address_invoice' => (int) $order->id_address_invoice,
-                'id_carrier' => (int) $order->id_carrier,
-                'started' => $paidAt,
-            ]);
-            if (!$id) {
-                continue;
+        } finally {
+            // Nothing created (no subscription line, or an error): the order can be claimed again by the next request.
+            if (!$ids) {
+                BlokbaySubsStore::releaseOrder((int) $order->id);
             }
-            $this->privateNote($order, sprintf($this->t('Crypto subscription #%1$d started. Next payment: %2$s.', $iso), $id, $this->dateText($start['next'], (int) $order->id_lang)));
-            $ids[] = $id;
         }
 
         return $ids;
